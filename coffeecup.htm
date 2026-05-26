@@ -1,0 +1,567 @@
+# Luxury Premium Portfolio Website — Drishti Manghnani
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drishti Manghnani | Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:#070707;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+      width:450px;
+      height:450px;
+      background:#7c3aed;
+      filter:blur(180px);
+      top:-120px;
+      left:-100px;
+      opacity:0.35;
+      z-index:-1;
+    }
+
+    body::after{
+      content:"";
+      position:fixed;
+      width:450px;
+      height:450px;
+      background:#06b6d4;
+      filter:blur(180px);
+      bottom:-150px;
+      right:-120px;
+      opacity:0.25;
+      z-index:-1;
+    }
+
+    nav{
+      position:fixed;
+      width:100%;
+      top:0;
+      padding:20px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      z-index:1000;
+
+      background:rgba(255,255,255,0.06);
+      border-bottom:1px solid rgba(255,255,255,0.08);
+      backdrop-filter:blur(20px);
+    }
+
+    .logo{
+      font-size:28px;
+      font-weight:700;
+      letter-spacing:1px;
+    }
+
+    .logo span{
+      color:#8b5cf6;
+    }
+
+    nav ul{
+      display:flex;
+      gap:30px;
+      list-style:none;
+    }
+
+    nav ul li a{
+      color:white;
+      text-decoration:none;
+      transition:0.3s;
+      font-size:15px;
+    }
+
+    nav ul li a:hover{
+      color:#8b5cf6;
+    }
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:120px 8%;
+      gap:50px;
+      flex-wrap:wrap;
+    }
+
+    .hero-content{
+      flex:1;
+      min-width:300px;
+    }
+
+    .badge{
+      width:max-content;
+      padding:10px 18px;
+      border-radius:40px;
+      margin-bottom:25px;
+
+      background:rgba(255,255,255,0.07);
+      border:1px solid rgba(255,255,255,0.1);
+      backdrop-filter:blur(10px);
+    }
+
+    .hero h1{
+      font-size:75px;
+      line-height:1.1;
+      margin-bottom:20px;
+    }
+
+    .hero h1 span{
+      color:#8b5cf6;
+    }
+
+    .hero p{
+      color:#cbd5e1;
+      line-height:1.9;
+      max-width:650px;
+      margin-bottom:35px;
+    }
+
+    .buttons{
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:15px 30px;
+      border:none;
+      border-radius:50px;
+      cursor:pointer;
+      font-size:15px;
+      transition:0.4s;
+      text-decoration:none;
+      display:inline-block;
+    }
+
+    .primary{
+      background:linear-gradient(45deg,#8b5cf6,#06b6d4);
+      color:white;
+    }
+
+    .secondary{
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.1);
+      color:white;
+      backdrop-filter:blur(15px);
+    }
+
+    .btn:hover{
+      transform:translateY(-5px);
+    }
+
+    .hero-image{
+      flex:1;
+      display:flex;
+      justify-content:center;
+      min-width:300px;
+    }
+
+    .glass-box{
+      width:380px;
+      height:500px;
+      border-radius:35px;
+
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.12);
+      backdrop-filter:blur(25px);
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+
+      box-shadow:0 20px 60px rgba(0,0,0,0.4);
+
+      animation:float 5s ease-in-out infinite;
+    }
+
+    .glass-box img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    @keyframes float{
+      0%{transform:translateY(0px);} 
+      50%{transform:translateY(-18px);} 
+      100%{transform:translateY(0px);} 
+    }
+
+    section{
+      padding:100px 8%;
+    }
+
+    .section-title{
+      text-align:center;
+      font-size:50px;
+      margin-bottom:60px;
+    }
+
+    .services-grid,
+    .projects-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:30px;
+    }
+
+    .card{
+      padding:35px;
+      border-radius:30px;
+
+      background:rgba(255,255,255,0.07);
+      border:1px solid rgba(255,255,255,0.1);
+      backdrop-filter:blur(20px);
+
+      transition:0.4s;
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+    }
+
+    .card h3{
+      margin-bottom:15px;
+      font-size:24px;
+    }
+
+    .card p{
+      color:#cbd5e1;
+      line-height:1.8;
+      font-size:15px;
+    }
+
+    .about{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:50px;
+      flex-wrap:wrap;
+    }
+
+    .about-text{
+      flex:1;
+      min-width:300px;
+    }
+
+    .about-text h2{
+      font-size:55px;
+      margin-bottom:20px;
+    }
+
+    .about-text p{
+      color:#cbd5e1;
+      line-height:2;
+      margin-bottom:20px;
+    }
+
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:20px;
+      margin-top:30px;
+    }
+
+    .stat-box{
+      padding:25px;
+      text-align:center;
+      border-radius:25px;
+
+      background:rgba(255,255,255,0.07);
+      border:1px solid rgba(255,255,255,0.1);
+    }
+
+    .stat-box h3{
+      font-size:35px;
+      color:#8b5cf6;
+    }
+
+    .contact-box{
+      text-align:center;
+      padding:70px 30px;
+      border-radius:35px;
+
+      background:rgba(255,255,255,0.07);
+      border:1px solid rgba(255,255,255,0.1);
+      backdrop-filter:blur(20px);
+    }
+
+    .contact-box h2{
+      font-size:50px;
+      margin-bottom:20px;
+    }
+
+    .contact-box p{
+      color:#cbd5e1;
+      margin-bottom:35px;
+      line-height:1.8;
+    }
+
+    footer{
+      padding:35px;
+      text-align:center;
+      border-top:1px solid rgba(255,255,255,0.08);
+      background:rgba(255,255,255,0.03);
+      color:#cbd5e1;
+    }
+
+    @media(max-width:900px){
+
+      nav ul{
+        display:none;
+      }
+
+      .hero{
+        text-align:center;
+        justify-content:center;
+      }
+
+      .hero h1{
+        font-size:52px;
+      }
+
+      .buttons{
+        justify-content:center;
+      }
+
+      .badge{
+        margin:auto;
+        margin-bottom:25px;
+      }
+
+      .about{
+        text-align:center;
+      }
+
+      .stats{
+        grid-template-columns:1fr;
+      }
+
+      .about-text h2,
+      .contact-box h2,
+      .section-title{
+        font-size:40px;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Drishti<span>.</span></div>
+
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero" id="home">
+
+    <div class="hero-content">
+
+      <div class="badge">
+        ✨ Premium Web Designer & Creative Developer
+      </div>
+
+      <h1>
+        Creating <span>Luxury Digital</span> Experiences.
+      </h1>
+
+      <p>
+        I design and develop premium websites with modern aesthetics, smooth animations,
+        elegant UI, and powerful branding experiences. From fashion stores to business websites,
+        I craft visually stunning digital experiences.
+      </p>
+
+      <div class="buttons">
+        <a href="#projects" class="btn primary">View Projects</a>
+        <a href="#contact" class="btn secondary">Hire Me</a>
+      </div>
+
+    </div>
+
+    <div class="hero-image">
+
+      <div class="glass-box">
+        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=1200&auto=format&fit=crop" alt="profile">
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="services">
+
+    <h2 class="section-title">Services</h2>
+
+    <div class="services-grid">
+
+      <div class="card">
+        <h3>🌐 Web Development</h3>
+        <p>
+          Modern responsive websites, landing pages, e-commerce stores,
+          portfolio websites and premium UI experiences.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>🎨 Graphic Designing</h3>
+        <p>
+          Posters, logos, social media posts, thumbnails, banners,
+          brand identity and aesthetic marketing creatives.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>📱 Social Media Branding</h3>
+        <p>
+          Instagram handling, content strategy, aesthetic branding,
+          promotional creatives and modern business presence.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>📊 Presentation Design</h3>
+        <p>
+          Premium PowerPoint presentations, pitch decks,
+          project reports and professional presentation templates.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="projects">
+
+    <h2 class="section-title">Featured Projects</h2>
+
+    <div class="projects-grid">
+
+      <div class="card">
+        <h3>🛍 VogueVault by D</h3>
+        <p>
+          A premium fashion e-commerce website featuring luxury aesthetics,
+          product showcases and elegant shopping UI.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>☕ Coffee Brand Website</h3>
+        <p>
+          Modern café inspired landing page with smooth design,
+          cozy branding and stylish interface.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>🏠 Real Estate Website</h3>
+        <p>
+          High-end property showcase website with modern layouts,
+          enquiry forms and elegant visual design.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>✨ Matrix of Life</h3>
+        <p>
+          Multi-service creative brand offering web development,
+          designing, branding and digital solutions.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="about" id="about">
+
+    <div class="about-text">
+
+      <h2>About Me</h2>
+
+      <p>
+        I'm Drishti Manghnani — a creative web designer and developer passionate about
+        building luxury, aesthetic and premium digital experiences.
+      </p>
+
+      <p>
+        I combine modern UI design with smooth interactions and branding-focused visuals
+        to create websites that feel elegant, professional and visually impactful.
+      </p>
+
+      <div class="stats">
+
+        <div class="stat-box">
+          <h3>20+</h3>
+          <p>Projects</p>
+        </div>
+
+        <div class="stat-box">
+          <h3>100%</h3>
+          <p>Creative</p>
+        </div>
+
+        <div class="stat-box">
+          <h3>24/7</h3>
+          <p>Support</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="contact">
+
+    <div class="contact-box">
+
+      <h2>Let's Build Something Amazing</h2>
+
+      <p>
+        Looking for a modern premium website or branding solution?
+        Let's create something elegant together.
+      </p>
+
+      <a href="#" class="btn primary">Contact Me</a>
+
+    </div>
+
+  </section>
+
+  <footer>
+    © 2026 Drishti Manghnani. All Rights Reserved.
+  </footer>
+
+</body>
+</html>
+```
